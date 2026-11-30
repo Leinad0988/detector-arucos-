@@ -6,6 +6,12 @@ detector_params = cv2.aruco.DetectorParameters()
 detector = cv2.aruco.ArucoDetector(aruco_dict, detector_params)
 cam = cv2.VideoCapture(0)
 marker_size = 100
+
+def calcular_centro(esquinas):
+    x_c = int(np.mean(esquinas[:,0]))
+    y_c = int(np.mean(esquinas[:,1]))
+    return ((x_c), (y_c))
+    
 while True:
     ret, frame = cam.read()
     if not ret:
